@@ -1,4 +1,4 @@
-# API Documentation
+### Description
 
 The FastAPI service provides auto-generated documentation of our API, but here is a more in-depth summary. The API runs on Docker and is used to process incoming requests to the web application, and the Elasticsearch index.
 If you would like to see these calls in action, try running the Python calls made here: [assess_api_calls.py](https://github.com/nasa-jpl/ASSESS/blob/b2f14efcd581d33ac3b4685968b363200ba099d1/api/assess_api_calls.py)
