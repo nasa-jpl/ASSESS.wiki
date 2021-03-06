@@ -1,3 +1,5 @@
+We run Elasticsearch in a Docker container. The following mapping is the scheduled schema we plan to use for the next iteration of the database. We are currently working on updating the mapping for all items in the database.
+```
 {
 	"mappings": {
 		"properties": {
@@ -40,3 +42,4 @@
 		}
 	}
 }
+```
