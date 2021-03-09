@@ -1,7 +1,8 @@
 ### Description
 
 The FastAPI service provides auto-generated documentation of our API, but here is a more in-depth summary. The API runs on Docker and is used to process incoming requests to the web application, and the Elasticsearch index.
-If you would like to see these calls in action, try running the Python calls made here: [assess_api_calls.py](https://github.com/nasa-jpl/ASSESS/blob/b2f14efcd581d33ac3b4685968b363200ba099d1/api/assess_api_calls.py)
+If you would like to see these calls in action, try running the Python calls made here: [assess_api_calls.py](https://github.com/nasa-jpl/ASSESS/blob/b2f14efcd581d33ac3b4685968b363200ba099d1/api/assess_api_calls.py). Before running the script, make sure you change these lines with the correct username, password, and url to authenticate, located in [conf.yaml](https://github.com/nasa-jpl/ASSESS/blob/6a736b38ca9df6550cd9ac729eed864d5b75c8b0/api/conf.yaml#L2-L4)
+
 
 ### POST /recommend_text 
 - Given an input of Statement of Work as text, return a JSON of recommended standards.
