@@ -30,9 +30,9 @@ Example input:
 - Add standards to the main Elasticsearch index by PUTTING a JSON request here.
 
 ### POST /select_standards
-- After a use likes a standard, this endpoint captures the selected standards
+- After a user selects a standard, this endpoint captures the selected standards
     into the database. Selecting a standard is an end user functionality that we define as
-    a user saying that a recommended or extracted standard will be used by the user.
+    a user saying that a recommended or extracted standard will be used by the user. 
 
 ### PUT /set_standards
 - Set preference of standards (done by Admin). This functionality
