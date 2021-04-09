@@ -110,6 +110,6 @@ Here is a dummy example:
 * "technical_committee": embedded in the standard.
 * "sdo": SDO/SSO (Standard Developing Organization) a.k.a. SSO (Standard Setting Organization). This is a dictionary of SDO specific terms. Each key is the SDO and the value are SDO-specific metadata.
 * "title": Title of the standard.
-* "published_date": Date published, this format is scrapped and kept in its raw form.
+* "published_date": Date published, this format is scraped and kept in its raw form.
 * "isbn": (International Standard Book Number) [this is unique for each publication or revision etc].
 
