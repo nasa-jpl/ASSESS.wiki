@@ -32,15 +32,14 @@ Each recommend endpoint returns a JSON the results found. These have a key each 
 - Given an input of a Statement of Work (SoW) as a PDF, return a JSON of extracted standards that are embedded within the SoW. `/recommend` does this implicitly, however, this is the isolated functionality for extraction alone.
 
 ### GET /standard_info/{id}
-- Given a standard `ID`, get standard information from Elasticsearch. ID's are the unique UUID given to each standard.
-example out:
+- Given a standard `ID` field, get standard information from Elasticsearch IDs are the unique UUID assigned to each standard internally. Example output:
 ```
 {"1":{"id":"A123456Z","raw_id":"ICS-TEST","doc_number":0,"description":"Testing, delete","status":"Awaiting_Removal","technical_committee":"1.2.3","sdo":{"ics":{"raw_ics":null,"code":null,"field":null,"group":null,"subgroup":null,"edition":null,"number_of_pages":null,"section_titles":null,"sections":null,"new_standard":null,"new_field":null,"new_group":null,"new_subgroup":null,"type":null,"preview_url":null}},"title":"Test Title- Delete Later","published_date":null,"isbn":null,"url":null,"ingestion_date":null,"hash":null}}
 ```
 
 
 ### GET /search/{searchq}
-- Search elasticsearch using text. This searches the standard description using an Elasticsearch call made here: https://github.com/nasa-jpl/ASSESS/blob/b1a3f98d3199e8501bcbbada9b46c92ff8803324/api/fastapp.py#L180-L183
+- Search Elasticsearch using text. This searches the standard `description` field using an Elasticsearch call made here: https://github.com/nasa-jpl/ASSESS/blob/b1a3f98d3199e8501bcbbada9b46c92ff8803324/api/fastapp.py#L180-L183
 
 ### PUT /add_standards
 - Add standards to the main Elasticsearch index by PUTTING a JSON request here. Here is an example dummy standard we successfully add using the script:
