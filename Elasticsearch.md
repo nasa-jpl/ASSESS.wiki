@@ -3,17 +3,33 @@ We run an Elasticsearch index in a Docker container. The following mapping is th
 {
 	"mappings": {
 		"properties": {
-			"raw_id": {
-				"type": "text"
-			},
 			"id": {
 				"type": "text"
 			},
 			"doc_number": {
 				"type": "int"
-			},,
+			},
+
 			"description": {
 				"type": "text"
+			},
+			"hash": {
+				"type": "text"
+			},
+			"raw_id": {
+				"type": "text"
+			},
+			"ingestion_date": {
+				"type": "date",
+                        },
+			"isbn": {
+				"type": "text"
+			},
+			"published_date": {
+				"type": "text"
+			},
+			"sdo": {
+				"type": "dict"
 			},
 			"status": {
 				"type": "text"
@@ -21,27 +37,13 @@ We run an Elasticsearch index in a Docker container. The following mapping is th
 			"technical_committee": {
 				"type": "text"
 			},
-			"sdo": {
-				"type": "dict"
-			},
 			"title": {
-				"type": "text"
-			},
-			"published_date": {
-				"type": "text"
-			},
-			"isbn": {
 				"type": "text"
 			},
 			"url": {
 				"type": "text"
 			},
-			"ingestion_date": {
-				"type": "date"
-			},
-			"hash": {
-				"type": "text"
-			}
+
 		}
 	}
 }
