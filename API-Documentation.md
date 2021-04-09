@@ -15,29 +15,13 @@ Example input:
 ```
 example output:
 ```
-{"query":{
-"1":{
-     "id":"0f957d7ea04d430cb026d6d12d770953",
-     "raw_id":"ISO/IEC 111:1991",
-     "doc_number":28074,
-     "description":"Example standard description.",
-     "status":
-     "Published",
-     "technical_committee":"ISO/IEC JTC 1/SC 34",
-     "sdo":{"ics":
-{"raw_ics":"['35.20.10']","code":"1.1.1.19070:1991","field":"35","group":"35.240","subgroup":"35.240.30","edition":[2],"number_of_pages":[12],"section_titles":["Foreword","Introduction","1   Scope","2   Normative references","3   Definitions"],
-"sections":null,"new_standard":"23892","new_field":"22474","new_group":"23304","new_subgroup":"23882","type":"standard","preview_url":"https://www.iso.org/obp/ui/#!iso:std:1111:en"}
-},
-     "title":"Information technology: Technology Example Title",
-     "published_date":"1991-04",
-     "isbn":null,
-     "url":"https://www.iso.org/standard/1111.html",
-     "ingestion_date":"2020-03-11 01:23:01",
-     "hash":null}
-},
-"similarity":35.0,
-"embedded_references":[]}
+{
+"1":{RESULT, "similarity":35.0,}, 
+"2":{RESULT, "similarity":20.0,} 
+"embedded_references":[[1.1.1.1]]
+}
 ```
+Each recommend endpoint returns a JSON the results found. These have a key each for the result, and a list of `embedded_references`. Each result is ranked in descending relevance and is given a `similarity` score, a score outputted by the machine learning algorithm doing document ranking based on the input.
 
 ### POST /recommend_file
 - Given an input of a Statement of Work as a PDF, return a JSON of recommended standards.
@@ -46,15 +30,15 @@ example output:
 - Given an input of a Statement of Work (SoW) as a PDF, return a JSON of extracted standards that are embedded within the SoW.
 
 ### GET /standard_info/{id}
-- Given a standard ID, get standard information from Elasticsearch. ID's are the unique UUID given to each standard.
+- Given a standard `ID`, get standard information from Elasticsearch. ID's are the unique UUID given to each standard.
 example out:
 ```
 {"1":{"id":"A123456Z","raw_id":"ICS-TEST","doc_number":0,"description":"Testing, delete","status":"Awaiting_Removal","technical_committee":"1.2.3","sdo":{"ics":{"raw_ics":null,"code":null,"field":null,"group":null,"subgroup":null,"edition":null,"number_of_pages":null,"section_titles":null,"sections":null,"new_standard":null,"new_field":null,"new_group":null,"new_subgroup":null,"type":null,"preview_url":null}},"title":"Test Title- Delete Later","published_date":null,"isbn":null,"url":null,"ingestion_date":null,"hash":null}}
 ```
-Each recommend endpoint returns a JSON with a list of results that are found. These have 3 keys, "query", "similarity" and "embedded_references". Query is the JSON of standards found
+
 
 ### GET /search/{searchq}
-- Search elasticsearch using text
+- Search elasticsearch using text. This searches the standard description using an Elasticsearch call made here: https://github.com/nasa-jpl/ASSESS/blob/b1a3f98d3199e8501bcbbada9b46c92ff8803324/api/fastapp.py#L180-L183
 
 ### PUT /add_standards
 - Add standards to the main Elasticsearch index by PUTTING a JSON request here. Here is an example dummy standard we successfully add using the script:
@@ -100,5 +84,4 @@ Each recommend endpoint returns a JSON with a list of results that are found. Th
     a user saying that a recommended or extracted standard will be used by the user. 
 
 ### PUT /set_standards
-- Set preference of standards (done by Admin). This functionality
-    is for the admin to set the priority weights of a standards relevance.
+- Set preference of standards (done by Admin). This functionality is for the admin to set the priority weights of a standards relevance.
