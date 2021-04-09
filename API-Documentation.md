@@ -29,7 +29,7 @@ Each recommend endpoint returns a JSON the results found. These have a key each 
 
 
 ### POST /extract
-- Given an input of a Statement of Work (SoW) as a PDF, return a JSON of extracted standards that are embedded within the SoW.
+- Given an input of a Statement of Work (SoW) as a PDF, return a JSON of extracted standards that are embedded within the SoW. /recommend does this implicitly, however, this is the isolated functionality for extraction alone.
 
 ### GET /standard_info/{id}
 - Given a standard `ID`, get standard information from Elasticsearch. ID's are the unique UUID given to each standard.
