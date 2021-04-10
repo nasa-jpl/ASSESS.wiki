@@ -5,7 +5,7 @@ If you would like to see these calls in action, try running the Python calls mad
 
 
 ### POST /recommend_text 
-- Given an input of Statement of Work as text, return a JSON of recommended standards.
+- Given an input of a Statement of Work (SoW) as text, return a JSON of recommended standards.
 
 Example input:
 ```
@@ -13,7 +13,7 @@ Example input:
   "text_field": "Airplanes are complex."
 }
 ```
-example output:
+Example output:
 ```
 {
 "1":{RESULT, "similarity":35.0,}, 
@@ -21,15 +21,20 @@ example output:
 "embedded_references":[[1.1.1.1]]
 }
 ```
-Each recommend endpoint returns a JSON the results found. These have a key each for the result, and a list of `embedded_references`. Each result is ranked in descending relevance and is given a `similarity` score, a score outputted by the machine learning algorithm doing document ranking based on the input.
+Each recommend endpoint returns a JSON of the results found. These have a key each for the result, and a list of `embedded_references`. Each result is ranked in descending relevance and is given a `similarity` score, a score outputted by the machine learning algorithm doing document ranking based on the input.
 
 
 ### POST /recommend_file
-- Given an input of a Statement of Work as a PDF, return a JSON of recommended standards.
+- Given an SoW as a PDF, return a JSON of recommended standards. 
 
+Example input:
+JSON payload is sent as `files`={"pdf": pdf object}
+
+Example output:
+The output should be in the same format as the `recommend_text`
 
 ### POST /extract
-- Given an input of a Statement of Work (SoW) as a PDF, return a JSON of extracted standards that are embedded within the SoW. `/recommend` does this implicitly, however, this is the isolated functionality for extraction alone.
+- Given an SoW as a PDF, return a JSON of extracted standards that are embedded within the SoW. the `/recommend` endpoints do this implicitly, however, this is the isolated functionality for extraction alone.
 
 ### GET /standard_info/
 - Given a standard `ID` field, get standard information from Elasticsearch IDs are the unique UUID assigned to each standard internally. You can search by `id`, `raw_id`, `isbn`, `doc_number`, `technical committee`, `status`, `published_date`, `ingestion_date`, `title`, and `hash` individually as a query parameter. You can also specify a `size` for the query in the results.
@@ -42,7 +47,20 @@ Example GET requests:
 
 Example response:
 ```
-{"1":{"id":"A123456Z","raw_id":"ICS-TEST","doc_number":0,"description":"Testing, delete","status":"Awaiting_Removal","technical_committee":"1.2.3","sdo":{"ics":{"raw_ics":null,"code":null,"field":null,"group":null,"subgroup":null,"edition":null,"number_of_pages":null,"section_titles":null,"sections":null,"new_standard":null,"new_field":null,"new_group":null,"new_subgroup":null,"type":null,"preview_url":null}},"title":"Test Title- Delete Later","published_date":null,"isbn":null,"url":null,"ingestion_date":null,"hash":null}}
+{"1":
+{"id":"A123456Z",
+"raw_id":"ICS-TEST",
+"doc_number":0,
+"description":"Testing, delete",
+"status":"Awaiting_Removal",
+"technical_committee":"1.2.3",
+"sdo":{"ics":{"raw_ics":null,"code":null,"field":null,"group":null,"subgroup":null,"edition":null,"number_of_pages":null,"section_titles":null,"sections":null,"new_standard":null,"new_field":null,"new_group":null,"new_subgroup":null,"type":null,"preview_url":null}},
+"title":"Test Title- Delete Later",
+"published_date":null,
+"isbn":null,"url":null,
+"ingestion_date":null,
+"hash":null}
+}
 ```
 
 
@@ -51,6 +69,8 @@ Example response:
 
 ### PUT /add_standards
 - Add standards to the main Elasticsearch index by PUTTING a JSON request here. Here is an example dummy standard we successfully add using the script:
+
+Example input:
 ```
 {
     "id": "A123456Z",
@@ -90,7 +110,22 @@ Example response:
 ### POST /select_standards
 - After a user selects a standard, this endpoint captures the selected standards
     into the database. Selecting a standard is an end user functionality that we define as
-    a user saying that a recommended or extracted standard will be used by the user. 
+    a user saying that a recommended or extracted standard will be used by the user. This becomes useful for admin statistics. 
+
+Example input:
+```
+selected = {
+    "username": "test_user",
+    "selected_ids": ["A123456Z"],
+}
+```
 
 ### PUT /set_standards
-- Set preference of standards (done by Admin). This functionality is for the admin to set the priority weights of a standards relevance.
+- Manually update the preference of standards (done by an Admin). This functionality is for the admin to set the priority weights of a standard's relevance. Priority weights at the moment are a number between 1-100, 100 being the highest priority. An admin's PUT request would be simple:
+
+Example input:
+set_standards = {
+    "username": "test_user",
+    "standard_id": "A123456Z",
+    "priority": 100,
+}
