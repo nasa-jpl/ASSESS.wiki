@@ -5,7 +5,7 @@ If you would like to see these calls in action, try running the Python calls mad
 
 
 ### POST /recommend_text 
-- Given an input of a Statement of Work (SoW) as text, return a JSON of recommended standards.
+- Given an input of a complete or partial Statement of Work (SoW) as text, return a JSON of recommended standards.
 
 Example input:
 ```
@@ -13,6 +13,9 @@ Example input:
   "text_field": "Airplanes are complex."
 }
 ```
+
+Each recommend endpoint returns a JSON of the results found. These have a key each for the result (the key is a digit ranking the standard's relevance), and a list of `embedded_references`. Each result is ranked in descending relevance and is given a `similarity` score, a score outputted by the machine learning algorithm doing document ranking based on the input. The `similarity` is a key provided alongside the results, outlined below.
+
 Example output:
 ```
 {
@@ -21,8 +24,6 @@ Example output:
 "embedded_references":[[1.1.1.1]]
 }
 ```
-Each recommend endpoint returns a JSON of the results found. These have a key each for the result, and a list of `embedded_references`. Each result is ranked in descending relevance and is given a `similarity` score, a score outputted by the machine learning algorithm doing document ranking based on the input.
-
 
 ### POST /recommend_file
 - Given an SoW as a PDF, return a JSON of recommended standards. 
