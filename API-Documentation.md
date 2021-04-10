@@ -34,11 +34,13 @@ Each recommend endpoint returns a JSON the results found. These have a key each 
 ### GET /standard_info/
 - Given a standard `ID` field, get standard information from Elasticsearch IDs are the unique UUID assigned to each standard internally. You can search by `id`, `raw_id`, `isbn`, `doc_number`, or `technical committee` individually as a query parameter. You can also specify a size for the query in the results.
 Example GET requests:
-`/standard_info/?id=A123456Z`
-`/standard_info/?raw_id=ICS-TEST`
-`/standard_info/?doc_number=200`
-`/standard_info/?status=Published&size=10`
-Output example:
+
+* `/standard_info/?id=A123456Z`
+* `/standard_info/?raw_id=ICS-TEST`
+* `/standard_info/?doc_number=200`
+* `/standard_info/?status=Published&size=10`
+
+Example response:
 ```
 {"1":{"id":"A123456Z","raw_id":"ICS-TEST","doc_number":0,"description":"Testing, delete","status":"Awaiting_Removal","technical_committee":"1.2.3","sdo":{"ics":{"raw_ics":null,"code":null,"field":null,"group":null,"subgroup":null,"edition":null,"number_of_pages":null,"section_titles":null,"sections":null,"new_standard":null,"new_field":null,"new_group":null,"new_subgroup":null,"type":null,"preview_url":null}},"title":"Test Title- Delete Later","published_date":null,"isbn":null,"url":null,"ingestion_date":null,"hash":null}}
 ```
