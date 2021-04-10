@@ -78,7 +78,8 @@ Example response for `/standard_info/?id=A123456Z`:
 ### GET /search/{searchq}
 - Search Elasticsearch using text. This searches the standard `description` field using an Elasticsearch call made here: https://github.com/nasa-jpl/ASSESS/blob/b1a3f98d3199e8501bcbbada9b46c92ff8803324/api/fastapp.py#L180-L183
 
-Example input to search "airplane technology" and return 3 results.:
+Example input searching `description` for string "airplane technology" and returning 3 results.:
+
 ```/airplanes%20technology&size=3",```
 
 
