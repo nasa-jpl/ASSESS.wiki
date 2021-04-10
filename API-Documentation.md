@@ -80,7 +80,7 @@ Example response for `/standard_info/?id=A123456Z`:
 
 Example input to search "airplane technology" and return 3 results.:
 ```/airplanes%20technology&size=3",```
-```
+
 
 ### PUT /add_standards
 - Add standards to the main Elasticsearch index by sending a PUT request here. Here is an example dummy standard we successfully added using the script. It may be useful to reference: https://github.com/nasa-jpl/ASSESS/wiki/Elasticsearch for understanding the details of the fields.
