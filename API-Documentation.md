@@ -37,7 +37,7 @@ The output should be in the same format as the `recommend_text`
 - Given an SoW as a PDF, return a JSON of extracted standards that are embedded within the SoW. the `/recommend` endpoints do this implicitly, however, this is the isolated functionality for extraction alone.
 
 ### GET /standard_info/
-- Given a standard `ID` field, get standard information from Elasticsearch IDs are the unique UUID assigned to each standard internally. You can search by `id`, `raw_id`, `isbn`, `doc_number`, `technical committee`, `status`, `published_date`, `ingestion_date`, `title`, and `hash` individually as a query parameter. You can also specify a `size` for the query in the results.
+- Given a standard `ID` field, get standard information from Elasticsearch IDs are the unique UUID assigned to each standard internally. You can search by `id`, `raw_id`, `isbn`, `doc_number`, `technical committee`, `status`, `published_date`, `ingestion_date`, `title`, and `hash` individually as a query parameter. You can also specify a `size` for the query in the results. You can read more about the data here: https://github.com/nasa-jpl/ASSESS/wiki/Elasticsearch
 Example GET requests:
 
 * `/standard_info/?id=A123456Z`
@@ -68,7 +68,7 @@ Example response:
 - Search Elasticsearch using text. This searches the standard `description` field using an Elasticsearch call made here: https://github.com/nasa-jpl/ASSESS/blob/b1a3f98d3199e8501bcbbada9b46c92ff8803324/api/fastapp.py#L180-L183
 
 ### PUT /add_standards
-- Add standards to the main Elasticsearch index by PUTTING a JSON request here. Here is an example dummy standard we successfully add using the script:
+- Add standards to the main Elasticsearch index by PUTTING a JSON request here. Here is an example dummy standard we successfully add using the script. It may be useful to reference: https://github.com/nasa-jpl/ASSESS/wiki/Elasticsearch for this.
 
 Example input:
 ```
@@ -124,8 +124,10 @@ selected = {
 - Manually update the preference of standards (done by an Admin). This functionality is for the admin to set the priority weights of a standard's relevance. Priority weights at the moment are a number between 1-100, 100 being the highest priority. An admin's PUT request would be simple:
 
 Example input:
+```
 set_standards = {
     "username": "test_user",
     "standard_id": "A123456Z",
     "priority": 100,
 }
+```
