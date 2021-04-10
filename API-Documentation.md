@@ -32,7 +32,7 @@ Each recommend endpoint returns a JSON the results found. These have a key each 
 - Given an input of a Statement of Work (SoW) as a PDF, return a JSON of extracted standards that are embedded within the SoW. `/recommend` does this implicitly, however, this is the isolated functionality for extraction alone.
 
 ### GET /standard_info/
-- Given a standard `ID` field, get standard information from Elasticsearch IDs are the unique UUID assigned to each standard internally. You can search by `id`, `raw_id`, `isbn`, `doc_number`, or `technical committee` individually as a query parameter. You can also specify a size for the query in the results.
+- Given a standard `ID` field, get standard information from Elasticsearch IDs are the unique UUID assigned to each standard internally. You can search by `id`, `raw_id`, `isbn`, `doc_number`, `technical committee`, `status`, `published_date`, `ingestion_date`, `title`, and `hash` individually as a query parameter. You can also specify a `size` for the query in the results.
 Example GET requests:
 
 * `/standard_info/?id=A123456Z`
