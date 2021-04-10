@@ -38,7 +38,8 @@ The output should be in the same format as the `recommend_text`endpoint describe
 - Given an SoW as a PDF, return a JSON of extracted standards that are embedded within the SoW. the `/recommend` endpoints do this implicitly, however, this is the isolated functionality for extraction alone.
 
 ### GET /standard_info/
-- Given a standard field, return the standard information from Elasticsearch IDs are the unique UUID assigned to each standard internally. You can search by `id`, `raw_id`, `isbn`, `doc_number`, `technical committee`, `status`, `published_date`, `ingestion_date`, `title`, and `hash` individually as a query parameter. You can also specify a `size` for the query in the results. You can read more about the data here: https://github.com/nasa-jpl/ASSESS/wiki/Elasticsearch
+- Given a standard field, return the standard information from Elasticsearch. You can search by `id`, `raw_id`, `isbn`, `doc_number`, `technical committee`, `status`, `published_date`, `ingestion_date`, `title`, and `hash` individually as a query parameter. You can also specify a `size` for the query in the results. You can read more about what these keys specifically refer to by reading about our database scheme [here](https://github.com/nasa-jpl/ASSESS/wiki/Elasticsearch).
+
 Example GET requests placing the query string within the request:
 
 Return field `id` with a value of "A123456Z" and return 1 result.  
