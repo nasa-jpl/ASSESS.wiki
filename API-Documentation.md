@@ -14,7 +14,7 @@ Example input:
 }
 ```
 
-Each recommend endpoint returns a JSON of the results found. These have a key each for the result (the key is a digit ranking the standard's relevance), and a list of `embedded_references`. Each result is ranked in descending relevance and is given a `similarity` score, a score outputted by the machine learning algorithm doing document ranking based on the input. The `similarity` is a key provided alongside the results, outlined below. The value of the key `similiarity` is a float between `0.0` and `100.0`.
+Each recommend endpoint returns a JSON of the results found. These have a key each for the result (the key is a digit ranking the standard's relevance), and a list of `embedded_references`. Each result is ranked in descending relevance and is given a `similarity` score, a score outputted by the machine learning algorithm doing document ranking based on the input. The `similarity` is a key provided alongside the results, outlined below. The value of the key `similarity` is a float between `0.0` and `100.0`.
 
 Example output:
 ```
