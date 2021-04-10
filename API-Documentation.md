@@ -31,21 +31,32 @@ Example input:
 JSON payload is sent as `files`={"pdf": pdf object}
 
 Example output:
-The output should be in the same format as the `recommend_text`
+The output should be in the same format as the `recommend_text`endpoint described above.
 
 ### POST /extract
 - Given an SoW as a PDF, return a JSON of extracted standards that are embedded within the SoW. the `/recommend` endpoints do this implicitly, however, this is the isolated functionality for extraction alone.
 
 ### GET /standard_info/
-- Given a standard `ID` field, get standard information from Elasticsearch IDs are the unique UUID assigned to each standard internally. You can search by `id`, `raw_id`, `isbn`, `doc_number`, `technical committee`, `status`, `published_date`, `ingestion_date`, `title`, and `hash` individually as a query parameter. You can also specify a `size` for the query in the results. You can read more about the data here: https://github.com/nasa-jpl/ASSESS/wiki/Elasticsearch
-Example GET requests:
+- Given a standard field, return the standard information from Elasticsearch IDs are the unique UUID assigned to each standard internally. You can search by `id`, `raw_id`, `isbn`, `doc_number`, `technical committee`, `status`, `published_date`, `ingestion_date`, `title`, and `hash` individually as a query parameter. You can also specify a `size` for the query in the results. You can read more about the data here: https://github.com/nasa-jpl/ASSESS/wiki/Elasticsearch
+Example GET requests placing the query string within the request:
+
+Return field `id` with a value of "A123456Z" and return 1 result.  
 
 * `/standard_info/?id=A123456Z`
+
+Return field `raw_id` with a value of "ICS-TEST" and return 1 result.  
+
 * `/standard_info/?raw_id=ICS-TEST`
+
+Return field `doc_number` with a value of "200" and return 1 result.  
+
 * `/standard_info/?doc_number=200`
+
+Return field `Status` with a value of "Published" and return 10 results.  
+
 * `/standard_info/?status=Published&size=10`
 
-Example response:
+Example response for `/standard_info/?id=A123456Z`:
 ```
 {"1":
 {"id":"A123456Z",
