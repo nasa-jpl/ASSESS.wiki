@@ -110,7 +110,7 @@ Example input:
 ### POST /select_standards
 - After a user selects a standard, this endpoint captures the selected standards
     into the database. Selecting a standard is an end user functionality that we define as
-    a user saying that a recommended or extracted standard will be used by the user. This becomes useful for admin statistics. This feature requires some feedback is placed here at the moment as a demonstration of the workflow.
+    a user saying that a recommended or extracted standard will be used by the user. This becomes useful for admin statistics.
 
 Example input:
 ```
