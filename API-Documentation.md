@@ -68,7 +68,7 @@ Example response:
 - Search Elasticsearch using text. This searches the standard `description` field using an Elasticsearch call made here: https://github.com/nasa-jpl/ASSESS/blob/b1a3f98d3199e8501bcbbada9b46c92ff8803324/api/fastapp.py#L180-L183
 
 ### PUT /add_standards
-- Add standards to the main Elasticsearch index by PUTTING a JSON request here. Here is an example dummy standard we successfully add using the script. It may be useful to reference: https://github.com/nasa-jpl/ASSESS/wiki/Elasticsearch for this.
+- Add standards to the main Elasticsearch index by sending a PUT request here. Here is an example dummy standard we successfully added using the script. It may be useful to reference: https://github.com/nasa-jpl/ASSESS/wiki/Elasticsearch for understanding the details of the fields.
 
 Example input:
 ```
