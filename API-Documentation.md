@@ -110,7 +110,7 @@ Example input:
 ### POST /select_standards
 - After a user selects a standard, this endpoint captures the selected standards
     into the database. Selecting a standard is an end user functionality that we define as
-    a user saying that a recommended or extracted standard will be used by the user. This becomes useful for admin statistics. 
+    a user saying that a recommended or extracted standard will be used by the user. This becomes useful for admin statistics. This feature requires some feedback is placed here at the moment as a demonstration of the workflow.
 
 Example input:
 ```
@@ -121,7 +121,7 @@ selected = {
 ```
 
 ### PUT /set_standards
-- Manually update the preference of standards (done by an Admin). This functionality is for the admin to set the priority weights of a standard's relevance. Priority weights at the moment are a number between 1-100, 100 being the highest priority. An admin's PUT request would be simple:
+- Manually update the preference of standards (done by an Admin). This functionality is for the admin to set the priority weights of a standard's relevance. Priority weights at the moment are a number between 1-100, 100 being the highest priority. An admin's PUT request would be a simple JSON stating their username, the standard ID, and the priority being set to the standard. Once the priority is set, whenever the standard is recommended, we highlight this standard as having priority. This feature requires some feedback from an admin, to understand their specific needs and is placed here at the moment as a demonstration of the workflow.
 
 Example input:
 ```
