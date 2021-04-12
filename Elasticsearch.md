@@ -3,6 +3,9 @@ We run an Elasticsearch index in a Docker container. The following mapping is th
 {
 	"mappings": {
 		"properties": {
+			"raw_id": {
+				"type": "text"
+			},
 			"id": {
 				"type": "text"
 			},
@@ -16,22 +19,19 @@ We run an Elasticsearch index in a Docker container. The following mapping is th
 			"hash": {
 				"type": "text"
 			},
-			"raw_id": {
-				"type": "text"
-			},
+
 			"ingestion_date": {
 				"type": "date",
                         },
-			"isbn": {
+			"published_date": {
 				"type": "text"
 			},
-			"published_date": {
+			"isbn": {
 				"type": "text"
 			},
                         "text": {
                                 "type":"list",
                         },
-
 			"status": {
 				"type": "text"
 			},
