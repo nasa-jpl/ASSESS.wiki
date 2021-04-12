@@ -57,46 +57,43 @@ Here is a dummy example:
 
 ```
 {
-            "id": "x0288b9ed144439f8ad8fa017d604eac",
-            "raw_id": "ISO 24644-2:2015",
-            "doc_number": 21185,
-            "description": "ISO 123123 is a dummy standard I am adding that is made up.",
-            "ingestion_date": "2018-03-10 13:07:45",
-            "hash": 61503690505f84b144e6ac89124540a3eb8d22e77db76500984cfc50a1d8776e,
-            "published_date": "2015-12",
-            "isbn": null,
-            "text": ["description"],
-            "status": "Published",
-            "technical_committee": "ISO/TC 1111",
-            "title": "This is dummy data",
-            "url": "https://www.iso.org/standard/123123.html",
-            "sdo": {
-                "ics": {
-                    "code": "0.32.010.10.ISO/IEC 10532:1992",
-                    "edition": [
-                        2
-                    ],
-                    "field": "13",
-                    "group": "13.040",
-                    "number_of_pages": [
-                        14
-                    ],
-                    "preview_url": "https://www.iso.org/obp/ui/#!iso:std:123123:en",
-                    "raw_ics": "['1.040.35']",
-                    "section_titles": [
-                        "Foreword",
-                        "Introduction",
-                        "1   Scope",
-                        "2   Normative references",
-                        "3   Terms and definitions"
-                    ],
-                    "sections": null,
-                    "subgroup": "1.1.1",
-                    "type": "standard"
-                }
-            },
+    "id": "x0288b9ed144439f8ad8fa017d604eac",
+    "raw_id": "ISO 24644-2:2015",
+    "doc_number": 21185,
+    "description": "ISO 123123 is a dummy standard I am adding that is made up.",
+    "ingestion_date": "2018-03-10 13:07:45",
+    "hash": "61503690505f84b144e6ac89124540a3eb8d22e77db76500984cfc50a1d8776e",
+    "published_date": "2015-12",
+    "isbn": None,
+    "text": ["description"],
+    "status": "Published",
+    "technical_committee": "ISO/TC 1111",
+    "title": "This is dummy data",
+    "url": "https://www.iso.org/standard/123123.html",
+    "sdo": {
+        "ics": {
+            "code": "0.32.010.10.ISO/IEC 10532:1992",
+            "edition": [
+                2,
+            ],
+            "field": "13",
+            "group": "13.040",
+            "number_of_pages": [14],
+            "preview_url": "https://www.iso.org/obp/ui/#!iso:std:123123:en",
+            "raw_ics": "['1.040.35']",
+            "section_titles": [
+                "Foreword",
+                "Introduction",
+                "1   Scope",
+                "2   Normative references",
+                "3   Terms and definitions",
+            ],
+            "sections": None,
+            "subgroup": "1.1.1",
+            "type": "standard",
         }
-    }
+    },
+}
 ```
 
 ## Glossary
