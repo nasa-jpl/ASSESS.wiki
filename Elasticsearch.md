@@ -28,6 +28,9 @@ We run an Elasticsearch index in a Docker container. The following mapping is th
 			"published_date": {
 				"type": "text"
 			},
+                        "text": {
+                                "type":"text",
+                        },
 			"sdo": {
 				"type": "dict"
 			},
