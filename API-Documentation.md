@@ -84,7 +84,7 @@ Example output:
 ```
 
 ### GET /standard_info/
-- Given a standard field, return the standard information from Elasticsearch. You can search by `id`, `raw_id`, `isbn`, `doc_number`, `technical committee`, `status`, `published_date`, `ingestion_date`, `title`, and `hash` individually as a query parameter. You can also specify a `size` for the query in the results. You can read more about what these keys specifically refer to by reading about our database scheme [here](https://github.com/nasa-jpl/ASSESS/wiki/Elasticsearch).
+- Given a standard field, return the standard information from Elasticsearch. You can search by `id`, `raw_id`, `isbn`, `doc_number`, `technical committee`, `status`, `published_date`, `ingestion_date`, `title`, `hash`, and `sdo` individually as a query parameter. You can also specify a `size` for the query in the results. You can read more about what these keys specifically refer to by reading about our database scheme [here](https://github.com/nasa-jpl/ASSESS/wiki/Elasticsearch). 
 
 Example GET requests placing the query string within the request:
 
@@ -103,6 +103,10 @@ Return field `doc_number` with a value of "200" and return 1 result.
 Return field `Status` with a value of "Published" and return 10 results.  
 
 * `/standard_info/?status=Published&size=10`
+
+Return with field sdo containing an inner object `ics` as a key and return 10 results.  
+
+* `/standard_info/?sdo=ics&size=10`
 
 Example response for `/standard_info/?id=A123456Z`:
 ```
