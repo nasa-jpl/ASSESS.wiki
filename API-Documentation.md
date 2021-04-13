@@ -14,7 +14,7 @@ Example input:
 }
 ```
 
-Each recommend endpoint returns a JSON of the results found. These have a key each for the result (the key is a digit ranking the standard's relevance), and a list of `embedded_references`. Each result is ranked in descending relevance and is given a `similarity` score, a score outputted by the machine learning algorithm doing document ranking based on the input. The `similarity` is a key provided alongside the results, outlined below. The value of the key `similarity` is a float between `0.0` and `100.0`.
+Each recommend endpoint returns a JSON of the results found. These have a key each for the result (the key is a digit ranking the standard's relevance), and a list of `embedded_references`. Each result is ranked in descending relevance and is given a `similarity` score, a score outputted by the machine learning algorithm doing document ranking based on the input. The `similarity` is a key provided alongside the results, outlined below. The value of the key `similarity` is a float between `0.0` and `100.0`. Results are listed in order of their relevance.
 
 Example output:
 ```
@@ -36,6 +36,53 @@ The output should be in the same format as the `recommend_text`endpoint describe
 
 ### POST /extract
 - Given an SoW as a PDF, return a JSON of extracted standards that are embedded within the SoW. the `/recommend` endpoints do this implicitly, however, this is the isolated functionality for extraction alone.
+
+Example output:
+```
+{
+    "embedded_references": [
+        "ISO 9001:2015",
+        "ISO 9001:2000",
+        "ISO 10019",
+        "ISO 9004",
+        "ISO 10003",
+        "ISO 10002",
+        "ISO 10008",
+        "ISO 9000",
+        "ISO 2015",
+        "ISO 31000",
+        "ISO 10014",
+        "ISO 9000:2015",
+        "ISO/TR 10017",
+        "ISO 37500",
+        "ISO 10001",
+        "ISO 9001:2008",
+        "ISO 10005",
+        "ISO 19011",
+        "ISO1) [28]",
+        "ISO 10015",
+        "ISO/TR 10013",
+        "ISO/IEC 90003",
+        "ISO1) 1)",
+        "ISO 9001",
+        "ISO/TC 176/SC",
+        "ISO 9001:2015(E)",
+        "ISO 10007",
+        "(ISO 9001:2008)",
+        "ISO 9001:2008/Cor.1:2009",
+        "ISO 10004",
+        "IEC 60300-1",
+        "IEC 61160",
+        "ISO 10012",
+        "ISO 14001",
+        "ISO 10006",
+        "ISO 10018",
+        "ISO/TC 176"
+    ],
+    "filename": "test2.pdf"
+}
+
+```
 
 ### GET /standard_info/
 - Given a standard field, return the standard information from Elasticsearch. You can search by `id`, `raw_id`, `isbn`, `doc_number`, `technical committee`, `status`, `published_date`, `ingestion_date`, `title`, and `hash` individually as a query parameter. You can also specify a `size` for the query in the results. You can read more about what these keys specifically refer to by reading about our database scheme [here](https://github.com/nasa-jpl/ASSESS/wiki/Elasticsearch).
@@ -67,8 +114,9 @@ Example response for `/standard_info/?id=A123456Z`:
 "description":"Testing, delete",
 "status":"Awaiting_Removal",
 "technical_committee":"1.2.3",
-"sdo":{"ics":{"raw_ics":null,"code":null,"field":null,"group":null,"subgroup":null,"edition":null,"number_of_pages":null,"section_titles":null,"sections":null,"new_standard":null,"new_field":null,"new_group":null,"new_subgroup":null,"type":null,"preview_url":null}},
+"sdo":{"ics":{"raw_ics":null,"code":null,"field":null,"group":null,"subgroup":null,"edition":null,"number_of_pages":null,"section_titles":null,"sections":null,"type":null,"preview_url":null}},
 "title":"Test Title- Delete Later",
+"text":["description"],
 "published_date":null,
 "isbn":null,"url":null,
 "ingestion_date":null,
@@ -108,10 +156,6 @@ Example input:
             "number_of_pages": None,
             "section_titles": None,
             "sections": None,
-            "new_standard": None,
-            "new_field": None,
-            "new_group": None,
-            "new_subgroup": None,
             "type": None,
             "preview_url": None,
         }
@@ -122,6 +166,7 @@ Example input:
     "url": None,
     "ingestion_date": None,
     "hash": None,
+    "text":["description],
 }
 ```
 
