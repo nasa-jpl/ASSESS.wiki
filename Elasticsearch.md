@@ -21,7 +21,7 @@ We run an Elasticsearch index in a Docker container. The following mapping is th
 			},
 
 			"ingestion_date": {
-				"type": "date",
+				"type": "date"
                         },
 			"published_date": {
 				"type": "text"
@@ -30,7 +30,7 @@ We run an Elasticsearch index in a Docker container. The following mapping is th
 				"type": "text"
 			},
                         "text": {
-                                "type":"text", # List of strings
+                                "type": "text" # List of strings
                         },
 			"status": {
 				"type": "text"
@@ -45,7 +45,7 @@ We run an Elasticsearch index in a Docker container. The following mapping is th
 				"type": "text"
 			},
                         "category": {
-                                "type": text # List of strings                       
+                                "type": "text" # List of strings                       
                         },
 			"sdo": {
 				"type": "nested"
