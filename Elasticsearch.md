@@ -44,6 +44,9 @@ We run an Elasticsearch index in a Docker container. The following mapping is th
 			"url": {
 				"type": "text"
 			},
+                        "category": {
+                                "type": "dict"
+                        },
 			"sdo": {
 				"type": "dict"
 			},
@@ -70,8 +73,11 @@ Here is a dummy example:
     "technical_committee": "ISO/TC 1111",
     "title": "This is dummy data",
     "url": "https://www.iso.org/standard/123123.html",
+    "category": {
+                  "ics": ["35.040.10"]
+    },
     "sdo": {
-        "ics": {
+        "iso": {
             "code": "0.32.010.10.ISO/IEC 10532:1992",
             "edition": [
                 2,
@@ -80,7 +86,6 @@ Here is a dummy example:
             "group": "13.040",
             "number_of_pages": [14],
             "preview_url": "https://www.iso.org/obp/ui/#!iso:std:123123:en",
-            "raw_ics": "['1.040.35']",
             "section_titles": [
                 "Foreword",
                 "Introduction",
@@ -110,6 +115,7 @@ Here is a dummy example:
 * "technical_committee": embedded in the standard.
 * "text": Tells us which text fields to use for the similarity analysis.
 * "url": URL location of the standard.
+* "category": Designated by the standard metadata, a dictionary of the category.
 * "sdo": SDO/SSO (Standard Developing Organization) a.k.a. SSO (Standard Setting Organization). This is a dictionary of SDO specific terms. Each key is the SDO and the value are SDO-specific metadata.
 
 
