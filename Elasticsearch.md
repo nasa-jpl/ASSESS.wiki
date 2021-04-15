@@ -10,7 +10,7 @@ We run an Elasticsearch index in a Docker container. The following mapping is th
 				"type": "text"
 			},
 			"doc_number": {
-				"type": "int"
+				"type": "integer"
 			},
 
 			"description": {
@@ -30,7 +30,7 @@ We run an Elasticsearch index in a Docker container. The following mapping is th
 				"type": "text"
 			},
                         "text": {
-                                "type":"list",
+                                "type":"text", # List of strings
                         },
 			"status": {
 				"type": "text"
@@ -45,10 +45,10 @@ We run an Elasticsearch index in a Docker container. The following mapping is th
 				"type": "text"
 			},
                         "category": {
-                                "type": "dict"
+                                "type": text # List of string                       
                         },
 			"sdo": {
-				"type": "dict"
+				"type": "nested"
 			},
 
 		}
