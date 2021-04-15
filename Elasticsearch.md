@@ -45,7 +45,7 @@ We run an Elasticsearch index in a Docker container. The following mapping is th
 				"type": "text"
 			},
                         "category": {
-                                "type": text # List of string                       
+                                "type": text # List of strings                       
                         },
 			"sdo": {
 				"type": "nested"
