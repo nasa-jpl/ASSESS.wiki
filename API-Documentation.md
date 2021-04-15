@@ -148,9 +148,11 @@ Example input:
     "description": "Testing, delete",
     "status": "Awaiting_Removal",
     "technical_committee": "1.2.3",
+    "category": {
+                  "ics": ["35.040.10"]
+    },
     "sdo": {
-        "ics": {
-            "raw_ics": None,
+        "iso": {
             "code": None,
             "field": None,
             "group": None,
@@ -169,7 +171,7 @@ Example input:
     "url": None,
     "ingestion_date": None,
     "hash": None,
-    "text":["description],
+    "text":["description"],
 }
 ```
 
