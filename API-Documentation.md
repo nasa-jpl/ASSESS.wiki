@@ -5,7 +5,7 @@ If you would like to see these calls in action, try running the Python calls mad
 
 
 ### POST /recommend_text 
-- Given an input of a complete or partial Statement of Work (SoW) as text, return a JSON of recommended standards.
+- Given an input of a complete or partial Statement of Work (SoW) as text, return a JSON of recommended standards. You can also add a size variable to this using `/recommend_text?size=YOUR_SIZE` where `YOUR_SIZE` is the number of results you want returned. Right now this number defaults to 10.
 
 Example input:
 ```
