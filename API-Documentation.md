@@ -1,7 +1,7 @@
 ### Description
 
 The FastAPI service provides auto-generated documentation of our API, but here is a more in-depth summary. The API runs on Docker and is used to process incoming requests to the web application, and the Elasticsearch index.
-If you would like to see these calls in action, try running the Python calls made here: [assess_api_calls.py](https://github.com/nasa-jpl/ASSESS/blob/master/api/assess_api_calls.py). Before running the script, make sure you change these lines with the correct username, password, and URL to authenticate, located in [conf.yaml](https://github.com/nasa-jpl/ASSESS/blob/a667a0610364a6cdb92d86c370f6b0bcdff226f7/api/conf.yaml#L2-L4). There is also one line in the `assess_api_calls.py` that assigns a PDF to a variable used by certain endpoints. You can customize this reference to a demo Statement of Work in PDF format from your local machine by changing that line [here](https://github.com/nasa-jpl/ASSESS/blob/bdc7bdee80a9ed814d8f97c1e6a1845b331a75b8/api/assess_api_calls.py#L36). After changing the reference and using the right config values, you'll be able to run this script to completion. Below shows the details for each of the API calls being made.
+If you would like to see these calls in action, try running the Python calls made here: [main.py](https://github.com/nasa-jpl/ASSESS/blob/master/api/main.py). Before running the script, make sure you change these lines with the correct username, password, and URL to authenticate, located in [conf.yaml](https://github.com/nasa-jpl/ASSESS/blob/a667a0610364a6cdb92d86c370f6b0bcdff226f7/api/conf.yaml#L2-L4). There is also one line in the `assess_api_calls.py` that assigns a PDF to a variable used by certain endpoints. You can customize this reference to a demo Statement of Work in PDF format from your local machine by changing that line [here](https://github.com/nasa-jpl/ASSESS/blob/bdc7bdee80a9ed814d8f97c1e6a1845b331a75b8/api/assess_api_calls.py#L36). After changing the reference and using the right config values, you'll be able to run this script to completion. Below shows the details for each of the API calls being made.
 
 
 ### POST /recommend_text 
@@ -104,26 +104,59 @@ Return field `Status` with a value of "Published" and return 10 results.
 
 * `/standard_info/?status=Published&size=10`
 
-Return with field sdo containing an inner object `ics` as a key and return 10 results.  
+Return with field sdo containing an inner object `data` as a key and return 10 results.  
 
 * `/standard_info/?sdo=ics&size=10`
 
-Example response for `/standard_info/?id=A123456Z`:
+Example response for `/standard_info/?id=x0288b9ed144439f8ad8fa017d604eac`:
 ```
-{"1":
-{"id":"A123456Z",
-"raw_id":"ICS-TEST",
-"doc_number":0,
-"description":"Testing, delete",
-"status":"Awaiting_Removal",
-"technical_committee":"1.2.3",
-"sdo":{"ics":{"raw_ics":null,"code":null,"field":null,"group":null,"subgroup":null,"edition":null,"number_of_pages":null,"section_titles":null,"sections":null,"type":null,"preview_url":null}},
-"title":"Test Title- Delete Later",
-"text":["description"],
-"published_date":null,
-"isbn":null,"url":null,
-"ingestion_date":null,
-"hash":null}
+{
+    "1": {
+        "id": "x0288b9ed144439f8ad8fa017d604eac",
+        "raw_id": "ISO 44-2:2015",
+        "description": "ISO 000 is a dummy standard I am adding that is made up.",
+        "ingestion_date": "2018-03-10 13:07:45",
+        "hash": "7c8dc19cfbb38a573090c4b0b2c6d3b4f4d68f98ed55506aed936f78cfc71590",
+        "published_date": "2020-12",
+        "isbn": null,
+        "text": [
+            "description"
+        ],
+        "status": "TO_DELETE",
+        "technical_committee": "ISO/TC 1111",
+        "title": "This is dummy data",
+        "url": "https://www.iso.org/standard/123123.html",
+        "category": {
+            "ics": "['43.060.20']"
+        },
+        "sdo": {
+            "abbreviation": "iso",
+            "data": {
+                "code": "0.30.010.10.ISO/IEC 10592:1992",
+                "edition": [
+                    2
+                ],
+                "field": "1",
+                "group": "1.1",
+                "number_of_pages": [
+                    1
+                ],
+                "preview_url": "https://www.iso.org/obp/ui/#!iso:std:123123:en",
+                "section_titles": [
+                    "Foreword",
+                    "Introduction",
+                    "1   Scope",
+                    "2   Normative references",
+                    "3   Terms and definitions"
+                ],
+                "sections": null,
+                "subgroup": "1.1.1",
+                "type": "standard"
+            }
+        }
+    }
+}
+
 }
 ```
 
@@ -142,37 +175,45 @@ Example input searching `description` for string "airplane technology" and retur
 Example input:
 ```
 {
-    "id": "A123456Z",
-    "raw_id": "ICS-TEST",
-    "doc_number": 0,
-    "description": "Testing, delete",
-    "status": "Awaiting_Removal",
-    "technical_committee": "1.2.3",
-    "category": {
-                  "ics": ["35.040.10"]
-    },
-    "sdo": {
-        "iso": {
-            "code": None,
-            "field": None,
-            "group": None,
-            "subgroup": None,
-            "edition": None,
-            "number_of_pages": None,
-            "section_titles": None,
-            "sections": None,
-            "type": None,
-            "preview_url": None,
-        }
-    },
-    "title": "Test Title- Delete Later",
-    "published_date": None,
-    "isbn": None,
-    "url": None,
-    "ingestion_date": None,
-    "hash": None,
-    "text":["description"],
-}
+        "id": "ece24a82902c4de7b854c9b6e91d4ad4",
+        "raw_id": "ISO/FDIS 00000-3",
+        "doc_number": 10000,
+        "description": "",
+        "status": "Under development",
+        "technical_committee": "ISO/TC 000",
+        "sdo": {
+            "abbreviation": "iso",
+            "data": {
+                "code": "0.11.000.00.ISO/FDIS 18250-3",
+                "field": "11",
+                "group": "11.000",
+                "subgroup": "11.000.25",
+                "edition": [
+                    1
+                ],
+                "number_of_pages": [
+                    0
+                ],
+                "section_titles": [],
+                "sections": [],
+                "type": "standard",
+                "preview_url": ""
+            }
+        },
+        "category": {
+            "ics": "['11.000.00']"
+        },
+        "text": [
+            "description",
+            "title"
+        ],
+        "title": "Connectors for reservoir delivery systems for healthcare applications -- Part 3: Enteral applications",
+        "published_date": "",
+        "isbn": null,
+        "url": "https://www.iso.org/standard/0000.html",
+        "ingestion_date": "2018-03-10 05:20:27",
+        "hash": null
+    }
 ```
 
 ### POST /select_standards
