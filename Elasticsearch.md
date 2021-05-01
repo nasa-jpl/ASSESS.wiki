@@ -285,6 +285,6 @@ Here is a dummy example:
 * "text": Tells us which text fields to use for the similarity analysis.
 * "url": URL location of the standard.
 * "category": Designated by the standard metadata, a dictionary of the category.
-* "sdo": SDO/SSO (Standard Developing Organization) a.k.a. SSO (Standard Setting Organization). This is a dictionary of SDO specific terms. Each key is the SDO and the value are SDO-specific metadata.
+* "sdo": SDO/SSO (Standard Developing Organization) a.k.a. SSO (Standard Setting Organization). This is a dictionary of SDO specific terms under "data", as well as a key called abbreviation. 
 
 
